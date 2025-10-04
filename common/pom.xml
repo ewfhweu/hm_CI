@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.hmdp</groupId>
+        <artifactId>hm-dianping-master</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>common</artifactId>
+    <packaging>pom</packaging>
+    <name>common 聚合模块</name>
+
+    <!-- 聚合子模块 -->
+    <modules>
+        <module>common-core</module>    <!-- 核心工具/用户上下文/UserHolder/MyBatis配置等 -->
+        <module>common-cache</module>   <!-- Redis、Caffeine 等缓存配置 -->
+        <module>common-mq</module>      <!-- RabbitMQ/Canal 配置 -->
+    </modules>
+
+</project>

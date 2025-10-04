@@ -1,0 +1,63 @@
+version: '3.9'
+services:
+  # 注册中心
+  nacos:
+    image: nacos/nacos-server:2.3.0
+    container_name: nacos
+    environment:
+      - MODE=standalone
+    ports:
+      - "8848:8848"
+
+  # 数据库
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: enjoy
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+
+  # Redis
+  redis:
+    image: redis:6
+    ports:
+      - "6379:6379"
+
+  # 用户服务
+  user-service:
+    image: user-service:1.0
+    depends_on:
+      - nacos
+      - mysql
+      - redis
+    ports:
+      - "8081:8081"
+
+  # 业务服务
+  business-service:
+    image: business-service:1.0
+    depends_on:
+      - nacos
+      - mysql
+    ports:
+      - "8082:8082"
+
+  # 批处理服务
+  batch-service:
+    image: batch-service:1.0
+    depends_on:
+      - nacos
+    ports:
+      - "8083:8083"
+
+  # 网关
+  gateway:
+    image: gateway:1.0
+    depends_on:
+      - user-service
+      - business-service
+    ports:
+      - "8080:8080"

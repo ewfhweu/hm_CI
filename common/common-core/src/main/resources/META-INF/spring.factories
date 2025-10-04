@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.hmdp.config.MvcConfig,\
+  com.hmdp.config.MybatisConfig

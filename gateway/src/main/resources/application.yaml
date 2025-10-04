@@ -1,0 +1,56 @@
+server:
+  port: 9000
+
+#spring:
+#  application:
+#    name: gateway
+#  main:
+#    web-application-type: reactive
+#  cloud:
+#    nacos:
+#      server-addr: localhost:8848
+#    gateway:
+#      routes:
+#        - id: blog
+#          uri: lb://blog-service
+#          predicates:
+#            - Path=/blog/**
+#        - id: user
+#          uri: lb://user-service
+#          predicates:
+#            - Path=/user/**
+#        - id: order
+#          uri: lb://order-service
+#          predicates:
+#            - Path=/voucher/**,/voucher-order/**
+#        - id: shop
+#          uri: lb://shop-service
+#          predicates:
+#            - Path=/shop-type/**,/shop/**
+#
+
+hmdp:
+  jwt:
+    #    # 设置jwt签名加密时使用的秘钥
+    #    admin-secret-key: itcast
+    #    # 设置jwt过期时间
+    #    admin-ttl: 7200000
+    #    # 设置前端传递过来的令牌名称
+    #    admin-token-name: token
+    user-secret-key: ThisIsA32BytesLongSecretKeyForHS256
+    user-ttl: 7200000
+    user-token-name: authorization
+  auth:
+    include-paths: # 需要鉴权的路径
+      - /user/**        # 用户相关
+      - /order/**       # 订单相关
+      - /voucher-order/**
+      - /blog/**        # 博客相关（除了 hot）
+    exclude-paths: # 不需要鉴权的路径（直接放行）
+      - /shop/**        # 商铺查询
+      - /shop-type/**   # 店铺分类
+      - /voucher/**     # 优惠券基本信息
+      - /upload/**      # 静态资源
+      - /blog/hot       # 热门博客
+      - /user/code      # 发送验证码
+      - /user/login     # 登录
